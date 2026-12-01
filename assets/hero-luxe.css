@@ -12,14 +12,14 @@
 
 .page-home{
   --ease:cubic-bezier(.2,.7,.2,1);
-  --hair:rgba(232,193,107,.22);
+  --hair:rgba(238,195,101,.22);
 }
 
 /* ---------- header: overlays the hero, thin gold separator ---------- */
 .page-home .site-header{
   position:fixed;top:0;left:0;right:0;z-index:60;
   width:auto;max-width:none;margin:0;border:0;border-radius:0;
-  border-bottom:1px solid rgba(232,193,107,.3);
+  border-bottom:1px solid rgba(238,195,101,.3);
   background:rgba(4,3,2,.55);box-shadow:none;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   transition:background .35s;
@@ -36,14 +36,14 @@
 .page-home .main-nav a,.page-home .nav-more summary{color:var(--txt2);font-size:13px;font-weight:500;letter-spacing:.01em;cursor:pointer;list-style:none;text-shadow:none}
 .page-home .main-nav a:hover,.page-home .main-nav a.active,.page-home .nav-more summary:hover,.page-home .nav-more[open] summary{color:var(--g1);text-shadow:none}
 .page-home .main-nav>a{position:relative}
-.page-home .main-nav>a::after{content:"";position:absolute;left:0;bottom:-9px;width:0;height:1px;background:var(--g2);box-shadow:0 0 6px rgba(232,193,107,.6);transition:width .25s}
+.page-home .main-nav>a::after{content:"";position:absolute;left:0;bottom:-9px;width:0;height:1px;background:var(--g2);box-shadow:0 0 6px rgba(238,195,101,.6);transition:width .25s}
 .page-home .main-nav>a:hover::after,.page-home .main-nav>a.active::after{width:100%}
 .page-home .nav-more{position:relative}
 .page-home .nav-more summary::-webkit-details-marker{display:none}
 .page-home .nav-more summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
 .page-home .nav-more-list{position:absolute;top:calc(100% + 16px);right:-12px;min-width:190px;padding:10px;display:flex;flex-direction:column;gap:2px;border-radius:14px;background:rgba(8,6,3,.94);border:1px solid var(--hair);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.6)}
 .page-home .nav-more-list a{display:block;padding:9px 12px;border-radius:8px}
-.page-home .nav-more-list a:hover{background:rgba(232,193,107,.09)}
+.page-home .nav-more-list a:hover{background:rgba(238,195,101,.09)}
 
 /* menus open over bright art: make them opaque */
 .page-home .mobile-nav nav,.page-home .wallet-menu{background:rgba(8,6,3,.98);border-color:var(--hair);box-shadow:0 18px 40px rgba(0,0,0,.7);z-index:70}
@@ -78,12 +78,12 @@
 .page-home .hero-inner{width:min(1320px,calc(100% - 48px));margin:0 auto;display:flex;align-items:flex-start;align-self:flex-start}
 .page-home .hero-copy{width:min(640px,52%);padding:clamp(92px,7.6vw,150px) 0 8px;display:flex;flex-direction:column;align-items:flex-start}
 .page-home .hero-overline{margin:0;display:flex;align-items:center;gap:14px;color:var(--g2);font:400 11px/1.4 var(--sans);letter-spacing:.36em;text-transform:uppercase}
-.page-home .hero-overline::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,rgba(255,198,93,.6),transparent)}
-.page-home .hero-title{margin:clamp(18px,1.8vw,30px) 0 0;font-family:var(--display);font-size:clamp(40px,4.4vw,64px);font-weight:700;line-height:1.04;letter-spacing:-.03em;color:#fff5d8;text-wrap:balance;text-transform:none;background:none;filter:none;animation:none;-webkit-text-stroke:0;-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box}
+.page-home .hero-overline::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,rgba(239,198,109,.6),transparent)}
+.page-home .hero-title{margin:clamp(18px,1.8vw,30px) 0 0;font-family:var(--display);font-size:clamp(40px,4.4vw,64px);font-weight:700;line-height:1.04;letter-spacing:-.03em;color:#fff4d8;text-wrap:balance;text-transform:none;background:none;filter:none;animation:none;-webkit-text-stroke:0;-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box}
 .page-home .hero-logotype{margin:clamp(14px,1.4vw,24px) 0 0;line-height:0;font-size:0}
-.page-home .hero-logotype img{display:block;width:clamp(280px,32vw,500px);height:auto;max-width:100%;filter:drop-shadow(0 6px 28px rgba(255,170,40,.22))}
-.page-home .hero-title em{font-style:normal;color:var(--g2);-webkit-text-fill-color:var(--g2);text-shadow:0 0 24px rgba(255,193,73,.25)}
-.page-home .hero-tagline{margin:clamp(14px,1.4vw,24px) 0 0;max-width:none;color:#f1d9a0;font-family:var(--display);font-style:italic;font-size:clamp(20px,2.2vw,30px);font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none}
+.page-home .hero-logotype img{display:block;width:clamp(280px,32vw,500px);height:auto;max-width:100%;filter:drop-shadow(0 6px 28px rgba(229,174,66,.22))}
+.page-home .hero-title em{font-style:normal;color:var(--g2);-webkit-text-fill-color:var(--g2);text-shadow:0 0 24px rgba(236,190,92,.25)}
+.page-home .hero-tagline{margin:clamp(14px,1.4vw,24px) 0 0;max-width:none;color:#f8dc99;font-family:var(--display);font-style:italic;font-size:clamp(20px,2.2vw,30px);font-weight:400;line-height:1.2;letter-spacing:0;text-transform:none}
 .page-home .hero-lead{margin:clamp(14px,1.3vw,22px) 0 0;max-width:48ch;color:#e8dfc9;font-size:clamp(15px,1.2vw,19px);line-height:1.65}
 .page-home .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(26px,2.6vw,44px)}
 .page-home .hero-actions .cta{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-width:190px}
@@ -94,7 +94,7 @@
 }
 .page-home .hero-actions .cta:hover::after{transform:translateX(4px)}
 .page-home .hero-trust-row{display:flex;flex-wrap:wrap;gap:0;max-width:none;margin-top:clamp(30px,3vw,52px);border:0}
-.page-home .hero-trust-row div{min-width:0;margin:0;padding:2px 24px;border:0;border-left:1px solid rgba(232,193,107,.3)}
+.page-home .hero-trust-row div{min-width:0;margin:0;padding:2px 24px;border:0;border-left:1px solid rgba(238,195,101,.3)}
 .page-home .hero-trust-row div:first-child{border-left:0;padding-left:0}
 .page-home .hero-trust-row strong{display:block;color:var(--g1);font-size:clamp(24px,1.9vw,30px);line-height:1.1;text-shadow:none}
 .page-home .hero-trust-row span{display:block;margin-top:3px;color:var(--txt2);font-size:12px;letter-spacing:.04em;text-transform:none}
