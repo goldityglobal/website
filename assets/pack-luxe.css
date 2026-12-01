@@ -259,3 +259,6 @@ html .page-home .hero .cta.secondary:hover,html .page-home .hero .cta.secondary:
   .sec-group-title{font-size:19px}
   .sec-group>.security-grid,.sec-group:last-child>.security-grid{grid-template-columns:1fr;padding:2px 14px 16px}
 }
+
+/* odd number of buy cards: let the last one span the full row so the grid stays balanced */
+.buy-grid>.buy-card:last-child:nth-child(odd){grid-column:1/-1}
