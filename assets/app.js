@@ -536,7 +536,7 @@ function chartMessage(text, withLink) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Open the live chart on GeckoTerminal ↗";
-    link.style.cssText = "color:#d9b45b;font-size:11px";
+    link.style.cssText = "color:#e8b44c;font-size:11px";
     state.appendChild(link);
   }
 }
@@ -615,21 +615,21 @@ function drawChart() {
     ctx.fillText("now", w - R, h - 6);
   }
   const grad = ctx.createLinearGradient(0, T, 0, h - B);
-  grad.addColorStop(0, "rgba(217,180,91,0.22)");
-  grad.addColorStop(1, "rgba(217,180,91,0)");
+  grad.addColorStop(0, "rgba(232,180,76,0.22)");
+  grad.addColorStop(1, "rgba(232,180,76,0)");
   ctx.beginPath();
   pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
   ctx.lineTo(X(t1), h - B); ctx.lineTo(X(t0), h - B); ctx.closePath();
   ctx.fillStyle = grad; ctx.fill();
   ctx.beginPath();
   pts.forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
-  ctx.strokeStyle = "#d9b45b"; ctx.lineWidth = 1.8; ctx.lineJoin = "round";
+  ctx.strokeStyle = "#e8b44c"; ctx.lineWidth = 1.8; ctx.lineJoin = "round";
   if (single) ctx.setLineDash([6, 5]);
   ctx.stroke();
   ctx.setLineDash([]);
   const lastP = pts[pts.length - 1];
   ctx.beginPath(); ctx.arc(X(lastP[0]), Y(lastP[1]), 3.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#f5d16e"; ctx.fill();
+  ctx.fillStyle = "#f1c972"; ctx.fill();
   const notes = [];
   const windowSec = { "1D": 86400, "1W": 604800, "1M": 2592000 }[chartView.range];
   if (single) notes.push("Recording started. History builds up here");
@@ -653,7 +653,7 @@ function drawChart() {
     ctx.font = "11px Inter, system-ui, sans-serif";
     const tw = ctx.measureText(label).width + 16;
     const bx = Math.min(Math.max(x - tw / 2, L), w - R - tw + 40);
-    ctx.fillStyle = "rgba(10,10,9,0.92)"; ctx.strokeStyle = "rgba(217,180,91,0.35)";
+    ctx.fillStyle = "rgba(10,10,9,0.92)"; ctx.strokeStyle = "rgba(232,180,76,0.35)";
     ctx.beginPath(); ctx.rect(bx, 4, tw, 22); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#f1eadf"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
     ctx.fillText(label, bx + 8, 15);
