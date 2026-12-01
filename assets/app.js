@@ -138,6 +138,11 @@ const PANCAKESWAP_BNB_URL =
   `https://pancakeswap.finance/swap?chain=bsc&inputCurrency=BNB&outputCurrency=${GDTY}`;
 
 
+const PANCAKESWAP_XRP_URL =
+
+  `https://pancakeswap.finance/swap?chain=bsc&inputCurrency=0x1D2F0da169ceB9fC7B3144628dB156f3F6c60dBE&outputCurrency=${GDTY}`;
+
+
 const UNISWAP_URL =
 
   `https://app.uniswap.org/swap?chain=bnb&inputCurrency=${USDT}&outputCurrency=${GDTY}`;
@@ -1148,6 +1153,10 @@ if ($("buyUniswap")) {
 
 if ($("buyPancakeBnb")) {
   $("buyPancakeBnb").addEventListener("click", () => openDex(PANCAKESWAP_BNB_URL));
+}
+
+if ($("buyPancakeXrp")) {
+  $("buyPancakeXrp").addEventListener("click", () => openDex(PANCAKESWAP_XRP_URL));
 }
 
 if ($("buySushi")) {
