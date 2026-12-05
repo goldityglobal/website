@@ -262,3 +262,6 @@ html .page-home .hero .cta.secondary:hover,html .page-home .hero .cta.secondary:
 
 /* odd number of buy cards: let the last one span the full row so the grid stays balanced */
 .buy-grid>.buy-card:last-child:nth-child(odd){grid-column:1/-1}
+
+/* extra pools note under the market chart */
+.market-extra-pools{margin:10px 2px 0;font-size:12px;line-height:1.5;color:var(--muted,#b9ad94)}

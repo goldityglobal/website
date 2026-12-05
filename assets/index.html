@@ -69,7 +69,7 @@
 <meta name="twitter:image" content="https://goldityglobal.com/og-image.png">
 
 
-<link rel="stylesheet" href="/style.css?v=20260914.1"><link rel="stylesheet" href="/theme-luxe.css?v=11"><link rel="stylesheet" href="/motion-luxe.css?v=5"><link rel="stylesheet" href="/pack-luxe.css?v=13"><link rel="stylesheet" href="/hero-luxe.css?v=29"><script src="/intro-gate.js"></script>
+<link rel="stylesheet" href="/style.css?v=20260914.1"><link rel="stylesheet" href="/theme-luxe.css?v=11"><link rel="stylesheet" href="/motion-luxe.css?v=5"><link rel="stylesheet" href="/pack-luxe.css?v=14"><link rel="stylesheet" href="/hero-luxe.css?v=29"><script src="/intro-gate.js"></script>
 
 <style>
 /* Hero subtitle: refined, tracked capitals (Home page only) */
@@ -79,7 +79,7 @@
 .gold-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 16px;border:0;border-radius:999px;background:linear-gradient(180deg,#FFF6BF 0%,#FFE46B 34%,#FFC929 72%,#FFDF62 100%);color:#000;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(170,105,0,.35),0 4px 18px rgba(255,208,64,.45);transition:.2s ease}
 .gold-pill:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(170,105,0,.35),0 7px 24px rgba(255,214,80,.6)}
 .gold-pill svg{width:16px;height:16px;flex:none;fill:#000}
-.tg-airdrop-row{display:none;justify-content:center;padding:10px 14px}
+.tg-airdrop-row{display:none;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px 14px}
 @media(max-width:1239px){.airdrop-badge-tg{display:none}.tg-airdrop-row{display:flex}}
 @media(max-width:640px){.gold-pill{min-height:32px;padding:6px 10px;font-size:11px}}
 </style>
@@ -117,7 +117,7 @@
       <a href="/vault.html">Design Vault</a>
       <a href="#ecosystem">Ecosystem</a>
       <a href="#community">Community</a>
-      <details class="nav-more"><summary>Resources</summary><div class="nav-more-list"><a href="#market">Market</a><a href="#security">Security</a><a href="#how">How to Buy</a><a href="/whitepaper.html">Whitepaper</a><a href="/about.html">About</a><a href="/contract.html">Contract</a></div></details>
+      <details class="nav-more"><summary>Resources</summary><div class="nav-more-list"><a href="#market">Market</a><a href="#security">Security</a><a href="#how">How to Buy</a><a href="/whitepaper.html">Whitepaper</a><a href="/giveaway.html">Giveaway</a><a href="/about.html">About</a><a href="/contract.html">Contract</a></div></details>
     </nav>
 
 
@@ -236,6 +236,12 @@
           <a href="#token">Token</a>
 
 
+          <a href="/vault.html">Design Vault</a>
+
+
+          <a href="#ecosystem">Ecosystem</a>
+
+
           <a href="#security">Security</a>
 
 
@@ -246,6 +252,15 @@
 
 
           <a href="/contract.html">Contract</a>
+
+
+          <a href="/about.html">About</a>
+
+
+          <a href="/airdrop.html">Airdrop</a>
+
+
+          <a href="/giveaway.html">Giveaway</a>
 
 
           <a href="#community">Community</a>
@@ -268,7 +283,7 @@
 
 
 </header>
-<div class="tg-airdrop-row"><a class="gold-pill tg-airdrop-pill tg-airdrop-site" href="/airdrop.html">🎁 Airdrop</a><a class="gold-pill tg-airdrop-pill" href="/airdrop#telegram" aria-label="Telegram Airdrop: claim 0.05 GDTY on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Telegram Airdrop</a></div>
+<div class="tg-airdrop-row"><a class="gold-pill tg-airdrop-pill tg-airdrop-site" href="/airdrop.html">🎁 Airdrop</a><a class="gold-pill tg-airdrop-pill" href="/airdrop#telegram" aria-label="Telegram Airdrop: claim 0.05 GDTY on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>Telegram Airdrop</a><a class="gold-pill tg-airdrop-pill" href="/giveaway.html">🏆 $200 Giveaway</a></div>
 
 
 
@@ -455,10 +470,11 @@
           <span>REFERENCE SERIES</span>
 
 
-          <span>LIVE · 3 V2 POOLS</span>
+          <span id="poolCountFoot">LIVE · 3 V2 POOLS</span>
 
 
         </div>
+        <p class="market-extra-pools" id="extraPools" hidden></p>
 
 
       </div>
@@ -508,7 +524,7 @@
         <article class="market-side-card">
           <div class="side-card-head">
             <small>GDTY RESERVE</small>
-            <span>3 V2 POOLS</span>
+            <span id="poolCountGdty">3 V2 POOLS</span>
           </div>
           <strong id="totalGdtyReserve">—</strong>
           <p>Combined GDTY reserves</p>
@@ -984,7 +1000,7 @@
 
 
 
-<script src="/app.js?v=20261205.1"></script>
+<script src="/app.js?v=20261206.1"></script>
 
 
 <script src="/vault-nav.js" defer></script>

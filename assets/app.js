@@ -381,6 +381,27 @@ if ($("totalGdtyReserve")) {
         "BNB Smart Chain";
 
     }
+    // Extra pools (XRP, BTC) count toward liquidity and GDTY reserves, not the reference price.
+    {
+      const m = data.markets || {};
+      const extra = [["GDTY/XRP", m.pancakeswapXrp], ["GDTY/BTC", m.pancakeswapBtc]]
+        .filter(([, p]) => p && p.status === "live" && Number.isFinite(Number(p.liquidityUsd)));
+      const live = Object.values(m).filter((p) => p && p.status === "live").length;
+      if ($("poolCountGdty") && live) $("poolCountGdty").textContent = `${live} V2 POOLS`;
+      if ($("poolCountFoot") && live) $("poolCountFoot").textContent = `LIVE · ${live} V2 POOLS`;
+      if ($("extraPools")) {
+        if (extra.length) {
+          $("extraPools").textContent =
+            "Also counted in liquidity and reserves: " +
+            extra.map(([n, p]) => `${n} on PancakeSwap V2 (${compact(p.liquidityUsd)})`).join(" · ") +
+            ". These pools are not part of the reference price.";
+          $("extraPools").hidden = false;
+        } else {
+          $("extraPools").hidden = true;
+        }
+      }
+    }
+
 
 
     /*
