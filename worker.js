@@ -952,7 +952,9 @@ var A = {
   WBNB: "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c".toLowerCase(),
   PBNB: "0xEb7EeF9bBfcF4103be90604c9b628e7056Cf1C8f".toLowerCase(),
   XRP: "0x1D2F0da169ceB9fC7B3144628dB156f3F6c60dBE".toLowerCase(),
-  PXRP: "0xfF2f713058b9E57143f87CBdE6bc4DeEEb4a7B54".toLowerCase()
+  PXRP: "0xfF2f713058b9E57143f87CBdE6bc4DeEEb4a7B54".toLowerCase(),
+  BTCB: "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c".toLowerCase(),
+  PBTC: "0xdc45c6133b30ae573eda9d198dae76d47d26b172".toLowerCase()
 };
 var Z = "0x0000000000000000000000000000000000000000";
 var S = {
@@ -1159,6 +1161,34 @@ async function inspectXrp(e, p, dex) {
   return { dex, status: "live", pair: p, quote: "XRP", gdtyReserve: g, xrpReserve: x, xrpUsd, quoteValueUsd, usdtReserve: null, price: quoteValueUsd / g, liquidityUsd: 2 * quoteValueUsd };
 }
 __name(inspectXrp, "inspectXrp");
+async function inspectBtc(e, p, dex) {
+  if (!p || p === Z) return { dex, status: "unavailable", reason: "pair_not_found" };
+  const a = await readPairReserves(e, p);
+  if (!(a.t0 === A.G && a.t1 === A.BTCB || a.t0 === A.BTCB && a.t1 === A.G))
+    return { dex, status: "unavailable", reason: "token_mismatch", pair: p };
+  const g = a.t0 === A.G ? a.r0 : a.r1, x = a.t0 === A.BTCB ? a.r0 : a.r1;
+  let btcUsd = null;
+  const direct = addr(await call(e, A.PF, S.pair + pad(A.BTCB) + pad(A.U)));
+  if (direct && direct !== Z) {
+    const d = await readPairReserves(e, direct);
+    const xb = d.t0 === A.BTCB ? d.r0 : d.r1, us = d.t0 === A.U ? d.r0 : d.r1;
+    if (xb > 0 && us > 0) btcUsd = us / xb;
+  }
+  if (!btcUsd) {
+    const viaBnb = addr(await call(e, A.PF, S.pair + pad(A.BTCB) + pad(A.WBNB)));
+    const refPair = addr(await call(e, A.PF, S.pair + pad(A.WBNB) + pad(A.U)));
+    if (viaBnb && viaBnb !== Z && refPair && refPair !== Z) {
+      const d = await readPairReserves(e, viaBnb), q = await readPairReserves(e, refPair);
+      const xb = d.t0 === A.BTCB ? d.r0 : d.r1, wb0 = d.t0 === A.WBNB ? d.r0 : d.r1;
+      const wb = q.t0 === A.WBNB ? q.r0 : q.r1, us = q.t0 === A.U ? q.r0 : q.r1;
+      if (xb > 0 && wb0 > 0 && wb > 0 && us > 0) btcUsd = wb0 / xb * (us / wb);
+    }
+  }
+  if (!(g > 0 && x > 0 && btcUsd > 0)) return { dex, status: "unavailable", reason: "no_liquidity", pair: p };
+  const quoteValueUsd = x * btcUsd;
+  return { dex, status: "live", pair: p, quote: "BTC", gdtyReserve: g, btcReserve: x, btcUsd, quoteValueUsd, usdtReserve: null, price: quoteValueUsd / g, liquidityUsd: 2 * quoteValueUsd };
+}
+__name(inspectBtc, "inspectBtc");
 var mean = /* @__PURE__ */ __name((a, b) => {
   const v = [a, b].filter(Number.isFinite);
   return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null;
@@ -3458,13 +3488,14 @@ var PRICE_RANGES = { "1D": 86400, "1W": 604800, "1M": 2592000, "ALL": 31536000 }
 var priceMemo = /* @__PURE__ */ new Map();
 async function samplePrice(e) {
   const pp = await pair(e);
- const [uniR, pcsR, sushiR, bnbR, xrpR] = await Promise.allSettled([inspect(e, A.UNI, "Uniswap V2"), inspect(e, pp, "PancakeSwap V2"), inspect(e, A.SUSHI, "SushiSwap V2"), inspectBnb(e, A.PBNB, "PancakeSwap V2 (BNB)"), inspectXrp(e, A.PXRP, "PancakeSwap V2 (XRP)")]);
+ const [uniR, pcsR, sushiR, bnbR, xrpR, btcR] = await Promise.allSettled([inspect(e, A.UNI, "Uniswap V2"), inspect(e, pp, "PancakeSwap V2"), inspect(e, A.SUSHI, "SushiSwap V2"), inspectBnb(e, A.PBNB, "PancakeSwap V2 (BNB)"), inspectXrp(e, A.PXRP, "PancakeSwap V2 (XRP)"), inspectBtc(e, A.PBTC, "PancakeSwap V2 (BTC)")]);
   const live = [uniR, pcsR, sushiR, bnbR].filter((r) => r.status === "fulfilled" && r.value.status === "live" && Number.isFinite(r.value.price) && r.value.price > 0).map((r) => r.value);
   if (!live.length) return null;
   const price = live.reduce((sum, x) => sum + x.price, 0) / live.length;
   if (!Number.isFinite(price) || price <= 0) return null;
   const xrp = xrpR.status === "fulfilled" && xrpR.value.status === "live" ? xrpR.value : null;
-  return { price, liquidity: live.reduce((sum, x) => sum + (x.liquidityUsd || 0), 0) + (xrp?.liquidityUsd || 0) || null };
+  const btc = btcR.status === "fulfilled" && btcR.value.status === "live" ? btcR.value : null;
+  return { price, liquidity: live.reduce((sum, x) => sum + (x.liquidityUsd || 0), 0) + (xrp?.liquidityUsd || 0) + (btc?.liquidityUsd || 0) || null };
 }
 __name(samplePrice, "samplePrice");
 async function recordPriceTick(e) {
@@ -3779,13 +3810,14 @@ var worker_default = {
       }
       if (u.pathname === "/api/market") {
         const pp = await pair(e);
-       const [uniR, pcsR, sushiR, bnbR, xrpR] = await Promise.allSettled([inspect(e, A.UNI, "Uniswap V2"), inspect(e, pp, "PancakeSwap V2"), inspect(e, A.SUSHI, "SushiSwap V2"), inspectBnb(e, A.PBNB, "PancakeSwap V2 (BNB)"), inspectXrp(e, A.PXRP, "PancakeSwap V2 (XRP)")]);
+       const [uniR, pcsR, sushiR, bnbR, xrpR, btcR] = await Promise.allSettled([inspect(e, A.UNI, "Uniswap V2"), inspect(e, pp, "PancakeSwap V2"), inspect(e, A.SUSHI, "SushiSwap V2"), inspectBnb(e, A.PBNB, "PancakeSwap V2 (BNB)"), inspectXrp(e, A.PXRP, "PancakeSwap V2 (XRP)"), inspectBtc(e, A.PBTC, "PancakeSwap V2 (BTC)")]);
         const uni = uniR.status === "fulfilled" ? uniR.value : { dex: "Uniswap V2", status: "unavailable", reason: "rpc_error" };
         const pcs = pcsR.status === "fulfilled" ? pcsR.value : { dex: "PancakeSwap V2", status: "unavailable", reason: "rpc_error" };
         const sushi = sushiR.status === "fulfilled" ? sushiR.value : { dex: "SushiSwap V2", status: "unavailable", reason: "rpc_error" };
         const pcsXrp = xrpR.status === "fulfilled" ? xrpR.value : { dex: "PancakeSwap V2 (XRP)", status: "unavailable", reason: "rpc_error" };
+        const pcsBtc = btcR.status === "fulfilled" ? btcR.value : { dex: "PancakeSwap V2 (BTC)", status: "unavailable", reason: "rpc_error" };
         const pcsBnb = bnbR.status === "fulfilled" ? bnbR.value : { dex: "PancakeSwap V2 (BNB)", status: "unavailable", reason: "rpc_error" };
-       const priceLive = [uni, pcs, sushi, pcsBnb].filter((x) => x.status === "live"), liqLive = [...priceLive, pcsXrp].filter((x) => x.status === "live"), ref = priceLive.length ? priceLive.reduce((sum, x) => sum + x.price, 0) / priceLive.length : null;
+       const priceLive = [uni, pcs, sushi, pcsBnb].filter((x) => x.status === "live"), liqLive = [...priceLive, pcsXrp, pcsBtc].filter((x) => x.status === "live"), ref = priceLive.length ? priceLive.reduce((sum, x) => sum + x.price, 0) / priceLive.length : null;
         return out({
           ok: true,
           network: "BNB Smart Chain",
@@ -3796,8 +3828,8 @@ var worker_default = {
           priceMethod: "Arithmetic mean of valid GDTY pool prices: the GDTY/USDT V2 pools and the GDTY/BNB V2 pool (BNB valued in USDT from the WBNB/USDT PancakeSwap V2 pool)",
           liquidityUsd: liqLive.reduce((s, x) => s + (x.liquidityUsd || 0), 0) || null,
           totalGdtyReserve: liqLive.reduce((sum, x) => sum + (x.gdtyReserve || 0), 0),
-          reserveMethod: "Sum of available Uniswap V2 + PancakeSwap V2 + SushiSwap V2 + PancakeSwap V2 (GDTY/BNB) + PancakeSwap V2 (GDTY/XRP) pool reserves. The GDTY/XRP pool counts toward liquidity and reserves only, not the reference price",
-          markets: { uniswap: uni, pancakeswap: pcs, sushiswap: sushi, pancakeswapBnb: pcsBnb, pancakeswapXrp: pcsXrp },
+          reserveMethod: "Sum of available Uniswap V2 + PancakeSwap V2 + SushiSwap V2 + PancakeSwap V2 (GDTY/BNB) + PancakeSwap V2 (GDTY/XRP) + PancakeSwap V2 (GDTY/BTC) pool reserves. The GDTY/XRP and GDTY/BTC pools count toward liquidity and reserves only, not the reference price",
+          markets: { uniswap: uni, pancakeswap: pcs, sushiswap: sushi, pancakeswapBnb: pcsBnb, pancakeswapXrp: pcsXrp, pancakeswapBtc: pcsBtc },
           lastUpdated: nowIso(),
           dataStatus: ref === null ? "unavailable" : "live"
         }, 200, 10, baseHeaders);
