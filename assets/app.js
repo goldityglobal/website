@@ -2231,3 +2231,21 @@ document.addEventListener("click", function (e) {
     accountMenu.open = false;
   }
 });
+
+// Giveaway bar on the home page: the header is fixed, so keep it just under the bar and let it rise to the top when the bar scrolls away.
+(() => {
+  const bar = document.querySelector(".gw-bar");
+  const header = document.querySelector(".site-header");
+  if (!bar || !header) return;
+  let ticking = false;
+  const place = () => {
+    ticking = false;
+    const h = bar.offsetHeight;
+    header.style.top = Math.max(0, h - window.scrollY) + "px";
+  };
+  const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  window.addEventListener("load", queue);
+  place();
+})();
